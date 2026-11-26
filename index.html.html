@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>💌</title>
+<style>
+:root{--bg:#fff0f3;--fg:#7a1230;--btn:#e63962;--btnfg:#fff;--card:#ffffff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a0a14;--fg:#ffd6e0;--btn:#ff5c82;--btnfg:#2a0a14;--card:#3d1020}}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:'Segoe UI',Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.box{padding:24px;max-width:90%;z-index:2}
+button{background:var(--btn);color:var(--btnfg);border:0;border-radius:999px;padding:16px 40px;font-size:1.3rem;cursor:pointer;box-shadow:0 6px 18px rgba(230,57,98,.35);font-family:inherit}
+button:active{transform:scale(.95)}
+.card{background:var(--card);border-radius:24px;padding:28px 22px;font-size:1.4rem;line-height:1.9;box-shadow:0 8px 28px rgba(0,0,0,.12);animation:pop .6s ease}
+h2{margin:0 0 20px;font-size:1.5rem}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.fall{position:fixed;top:-40px;font-size:24px;animation:fall linear forwards;z-index:1;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.p{position:fixed;font-size:22px;pointer-events:none;z-index:5;animation:fly .9s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) scale(.4) rotate(var(--r));opacity:0}}
+.ring{position:fixed;width:20px;height:20px;margin:-10px 0 0 -10px;border:3px solid var(--btn);border-radius:50%;pointer-events:none;z-index:4;animation:ring .7s ease-out forwards}
+@keyframes ring{to{transform:scale(14);opacity:0}}
+.press{animation:press .4s ease}
+.list{max-height:46vh;overflow-y:auto;font-size:1.05rem;line-height:1.5;margin:14px 0;padding:0 10px;-webkit-overflow-scrolling:touch}
+.l{padding:8px 0;border-bottom:1px dashed rgba(230,57,98,.3)}
+.l b{display:block;font-size:1.5rem}
+.l small{opacity:.65;font-size:.8rem}
+@keyframes press{0%{transform:scale(1)}40%{transform:scale(.88)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+</style>
+</head>
+<body>
+<div class="box" id="box"></div>
+<script>
+var box=document.getElementById('box');
+function burst(e,next){
+  var btn=e.currentTarget;btn.onclick=null;btn.classList.add('press');
+  var r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  var ring=document.createElement('div');ring.className='ring';ring.style.left=cx+'px';ring.style.top=cy+'px';
+  document.body.appendChild(ring);setTimeout(function(){ring.remove()},750);
+  var em=['❤️','🍓','💖','💕','🍓'];
+  for(var i=0;i<20;i++){
+    var p=document.createElement('span');p.className='p';p.textContent=em[i%em.length];
+    var a=Math.random()*Math.PI*2,d=90+Math.random()*130;
+    p.style.left=cx+'px';p.style.top=cy+'px';
+    p.style.setProperty('--x',Math.cos(a)*d+'px');
+    p.style.setProperty('--y',Math.sin(a)*d+'px');
+    p.style.setProperty('--r',(Math.random()*360-180)+'deg');
+    document.body.appendChild(p);
+    (function(q){setTimeout(function(){q.remove()},950)})(p);
+  }
+  setTimeout(next,650);
+}
+var DATA=[["Arabic","بحبك"],["English","I love you"],["Japanese","愛してる"],["Spanish","Te quiero"],["Turkish","Seni seviyorum"],["Hindi","मुझे तुमसे प्यार है"],["Swahili","Nakupenda"],["French","Je t'aime"],["Korean","사랑해"],["Persian","دوستت دارم"],["Russian","Я тебя люблю"],["Zulu","Ngiyakuthanda"],["Italian","Ti amo"],["Mandarin Chinese","我爱你"],["Greek","Σ' αγαπώ"],["Tagalog","Mahal kita"],["German","Ich liebe dich"],["Urdu","مجھے تم سے محبت ہے"],["Hawaiian","Aloha au iā ʻoe"],["Portuguese","Eu te amo"],["Thai","ฉันรักเธอ"],["Hungarian","Szeretlek"],["Amharic","እወድሻለሁ"],["Bengali","আমি তোমাকে ভালোবাসি"],["Finnish","Minä rakastan sinua"],["Yoruba","Mo nifẹ rẹ"],["Vietnamese","Anh yêu em"],["Polish","Kocham cię"],["Hebrew","אני אוהב אותך"],["Indonesian","Aku cinta kamu"],["Icelandic","Ég elska þig"],["Tamil","நான் உன்னை காதலிக்கிறேன்"],["Dutch","Ik hou van je"],["Georgian","მიყვარხარ"],["Maori","Kei te aroha au ki a koe"],["Swedish","Jag älskar dig"],["Armenian","Ես քեզ սիրում եմ"],["Somali","Waan ku jeclahay"],["Romanian","Te iubesc"],["Welsh","Rwy'n dy garu di"],["Nepali","म तिमीलाई माया गर्छु"],["Afrikaans","Ek is lief vir jou"],["Cantonese","我鍾意你"],["Albanian","Të dua"],["Irish","Tá grá agam duit"],["Punjabi","ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ"],["Ukrainian","Я тебе кохаю"],["Haitian Creole","Mwen renmen w"],["Malay","Saya cintakan awak"],["Xhosa","Ndiyakuthanda"],["Czech","Miluji tě"],["Burmese","ချစ်တယ်"],["Latin","Te amo"],["Basque","Maite zaitut"],["Telugu","నేను నిన్ను ప్రేమిస్తున్నాను"],["Norwegian","Jeg elsker deg"],["Maltese","Inħobbok"],["Kazakh","Мен сені жақсы көремін"],["Quechua","Munakuyki"],["Bulgarian","Обичам те"],["Khmer","ខ្ញុំស្រលាញ់អ្នក"],["Hausa","Ina son ki"],["Catalan","T'estimo"],["Marathi","मी तुझ्यावर प्रेम करतो"],["Danish","Jeg elsker dig"],["Lao","ຂ້ອຍຮັກເຈົ້າ"],["Igbo","Ahụrụ m gị n'anya"],["Serbian","Волим те"],["Sinhala","මම ඔබට ආදරෙයි"],["Esperanto","Mi amas vin"],["Azerbaijani","Mən səni sevirəm"],["Malagasy","Tiako ianao"],["Croatian","Volim te"],["Gujarati","હું તને પ્રેમ કરું છું"],["Lithuanian","Aš tave myliu"],["Shona","Ndinokuda"],["Mongolian","Би чамд хайртай"],["Scottish Gaelic","Tha gaol agam ort"],["Kannada","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ"],["Estonian","Ma armastan sind"],["Kinyarwanda","Ndagukunda"],["Samoan","Ou te alofa ia te oe"],["Yiddish","איך האב דיך ליב"],["Uzbek","Men seni sevaman"],["Latvian","Es tevi mīlu"],["Malayalam","ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു"],["Guarani","Rohayhu"],["Slovak","Milujem ťa"],["Kurdish","Ez te hez dikim"],["Javanese","Aku tresna karo kowe"],["Luxembourgish","Ech hunn dech gär"],["Pashto","زه تا سره مينه لرم"],["Macedonian","Те сакам"],["Cebuano","Gihigugma ko ikaw"],["Tajik","Ман туро дӯст медорам"],["Slovenian","Ljubim te"],["Lingala","Nalingi yo"],["Hokkien","Guá ài lí"],["Belarusian","Я цябе кахаю"],["Frisian","Ik hâld fan dy"],["Odia","ମୁଁ ତୁମକୁ ଭଲ ପାଏ"],["Wolof","Bëgg naa la"],["Galician","Quérote"],["Tatar","Мин сине яратам"],["Faroese","Eg elski teg"],["Assamese","মই তোমাক ভাল পাওঁ"],["Oromo","Si jaalladha"],["Kyrgyz","Мен сени сүйөм"],["Tongan","ʻOku ou ʻofa ʻia koe"],["Hmong","Kuv hlub koj"],["Turkmen","Men seni söýýärin"],["Tahitian","Ua here vau ia oe"],["Breton","Da garout a ran"],["Occitan","T'aimi"],["Sundanese","Abdi bogoh ka anjeun"],["Fijian","Au domoni iko"],["Nahuatl","Nimitztlazohtla"],["Navajo","Ayóó ánííníshní"],["Tok Pisin","Mi laikim yu"],["Uyghur","مەن سېنى ياخشى كۆرىمەن"]];
+var MESSAGE=DATA.map(function(d){return '<div class="l"><b dir="auto">'+d[1]+'</b><small>'+d[0]+'</small></div>'}).join('');
+var NAMES={"Arabic":"ماريا","Spanish":"María","Icelandic":"María","Japanese":"マリア","Korean":"마리아","Persian":"ماریا","Russian":"Мария","Mandarin Chinese":"玛丽亚","Cantonese":"瑪麗亞","Greek":"Μαρία","Urdu":"ماریہ","Hindi":"मारिया","Thai":"มาเรีย","Amharic":"ማሪያ","Bengali":"মারিয়া","Hebrew":"מריה","Tamil":"மரியா","Georgian":"მარია","Armenian":"Մարիա","Nepali":"मारिया","Punjabi":"ਮਾਰੀਆ","Ukrainian":"Марія","Burmese":"မာရီယာ","Telugu":"మరియా","Kazakh":"Мария","Bulgarian":"Мария","Khmer":"ម៉ារីយ៉ា","Marathi":"मारिया","Lao":"ມາເຣຍ","Serbian":"Марија","Sinhala":"මාරියා","Gujarati":"મારિયા","Mongolian":"Мария","Kannada":"ಮರಿಯಾ","Yiddish":"מאריע","Malayalam":"മരിയ","Macedonian":"Марија","Tajik":"Мария","Belarusian":"Марыя","Odia":"ମାରିଆ","Tatar":"Мария","Assamese":"মাৰিয়া","Kyrgyz":"Мария","Uyghur":"مارىيا","Pashto":"ماریا"};
+var COMMA={"Arabic":"، ","Persian":"، ","Urdu":"، ","Pashto":"، ","Uyghur":"، ","Japanese":"、","Mandarin Chinese":"，","Cantonese":"，"};
+var MESSAGE2=DATA.map(function(d){var n=NAMES[d[0]]||"Maria";var c=COMMA[d[0]]||", ";return '<div class="l"><b dir="auto">'+d[1]+c+n+'</b><small>'+d[0]+'</small></div>'}).join('');
+function step4(){
+  box.innerHTML='<div class="card">💖🍓💖<br>I love you, Maria, in every language<div class="list">'+MESSAGE2+'</div>🍓💖🍓</div>';
+}
+function step1(){
+  box.innerHTML='<button id="b">click here</button>';
+  document.getElementById('b').onclick=function(e){burst(e,step2)};
+}
+function step2(){
+  box.innerHTML='<div class="card"><h2>🍓 A little something for you 💌</h2><button id="b">click again</button></div>';
+  document.getElementById('b').onclick=function(e){burst(e,step3)};
+}
+function step3(){
+  box.innerHTML='<div class="card">❤️🍓❤️<br>I love you, in every language<div class="list">'+MESSAGE+'</div><button id="b">click again 👈👉</button><br>🍓❤️🍓</div>';
+  document.getElementById('b').onclick=function(e){burst(e,step4)};
+  var items=['❤️','🍓','💖','🍓','💕'];
+  setInterval(function(){
+    var s=document.createElement('span');
+    s.className='fall';
+    s.textContent=items[Math.floor(Math.random()*items.length)];
+    s.style.left=Math.random()*100+'vw';
+    s.style.fontSize=(18+Math.random()*22)+'px';
+    s.style.animationDuration=(4+Math.random()*4)+'s';
+    document.body.appendChild(s);
+    setTimeout(function(){s.remove()},8500);
+  },250);
+}
+step1();
+</script>
+</body>
+</html>
